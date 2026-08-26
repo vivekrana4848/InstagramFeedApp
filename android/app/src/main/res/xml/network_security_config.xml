@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security config for Android 9+ (API 28+).
+  ExoPlayer (used by video_player) requires this to stream media
+  from external domains over HTTPS without being blocked by the OS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <!-- Google storage — sample video files -->
+        <domain includeSubdomains="true">commondatastorage.googleapis.com</domain>
+        <domain includeSubdomains="true">storage.googleapis.com</domain>
+        <!-- Picsum photos API -->
+        <domain includeSubdomains="true">picsum.photos</domain>
+        <domain includeSubdomains="true">fastly.picsum.photos</domain>
+    </domain-config>
+</network-security-config>
